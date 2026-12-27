@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu 28 Hoạt động Rèn luyện</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font chữ Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            50: '#f0f7f4',
+                            100: '#dceee7',
+                            200: '#bce0d3',
+                            300: '#8ec9b5',
+                            400: '#5dad93',
+                            500: '#3d9177',
+                            600: '#2d745f',
+                            700: '#265d4e',
+                            800: '#224a40',
+                            900: '#1d3e36',
+                        },
+                        skyPastel: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f9f7;
+            color: #1e293b;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f7f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bce0d3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8ec9b5;
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-pastel-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center flex-shrink-0 border border-pastel-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Tra Cứu 28 Hoạt Động Rèn Luyện</h1>
+                        <p class="text-xs sm:text-sm text-slate-500">Bảng đối chiếu mã hoạt động, mục ĐRL và mức điểm theo phiếu</p>
+                    </div>
+                </div>
+                
+                <!-- Nhóm nút quản lý dữ liệu JSON -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-pastel-700 bg-pastel-50 hover:bg-pastel-100 border border-pastel-200 rounded-lg transition-colors cursor-pointer" title="Xuất dữ liệu ra file JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Xuất JSON
+                    </button>
+                    <label class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-sky-700 bg-skyPastel-50 hover:bg-skyPastel-100 border border-skyPastel-200 rounded-lg transition-colors cursor-pointer" title="Nhập dữ liệu từ file JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                        Nhập JSON
+                        <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)">
+                    </label>
+                    <button onclick="resetDefaultData()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors cursor-pointer" title="Khôi phục 28 hoạt động gốc">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Gốc
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Thanh công cụ Tìm kiếm, Lọc và Sắp xếp -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-pastel-200 space-y-4">
+            <!-- Thanh tìm kiếm nổi bật -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-pastel-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Tìm theo mã hoạt động, tên hoạt động (hỗ trợ cả tiếng Việt có dấu và không dấu)..." 
+                    class="block w-full pl-11 pr-10 py-3.5 text-sm sm:text-base border-2 border-pastel-200 rounded-xl bg-pastel-50/40 focus:bg-white focus:outline-none focus:border-pastel-400 focus:ring-4 focus:ring-pastel-100 transition-all"
+                    oninput="applyFilters()"
+                >
+                <button 
+                    id="clearSearchBtn" 
+                    onclick="clearSearch()" 
+                    class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                    title="Xóa từ khóa"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Hàng lọc theo mục & Sắp xếp -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-1">
+                <!-- Bộ lọc mục ĐRL -->
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block">Lọc theo mục ĐRL:</span>
+                    <div id="categoryFilters" class="flex flex-wrap gap-2">
+                        <!-- Các nút lọc sẽ được render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Sắp xếp & Thống kê số lượng hiển thị -->
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <label for="sortSelect" class="text-xs sm:text-sm font-medium text-slate-600 whitespace-nowrap">Sắp xếp:</label>
+                        <select id="sortSelect" onchange="applyFilters()" class="text-xs sm:text-sm border border-pastel-200 rounded-lg px-3 py-2 bg-white text-slate-700 focus:outline-none focus:border-pastel-400 focus:ring-2 focus:ring-pastel-100 cursor-pointer">
+                            <option value="stt_asc">STT tăng dần (1 → 28)</option>
+                            <option value="code_asc">Mã hoạt động (A → Z)</option>
+                            <option value="code_desc">Mã hoạt động (Z → A)</option>
+                            <option value="section_asc">Theo mục điểm (I → III)</option>
+                        </select>
+                    </div>
+                    <div class="text-xs sm:text-sm text-pastel-700 bg-pastel-100 px-3 py-1.5 rounded-lg font-medium border border-pastel-200 whitespace-nowrap">
+                        Hiển thị: <span id="visibleCount" class="font-bold">28</span> / <span id="totalCount">28</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bảng Danh sách 28 hoạt động -->
+        <section class="bg-white rounded-2xl shadow-sm border border-pastel-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-pastel-100">
+                    <thead class="bg-pastel-50">
+                        <tr>
+                            <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-pastel-800 uppercase tracking-wider w-16">STT</th>
+                            <th scope="col" class="px-4 py-3.5 text-left text-xs font-semibold text-pastel-800 uppercase tracking-wider w-32 sm:w-36">Mã hoạt động</th>
+                            <th scope="col" class="px-4 py-3.5 text-left text-xs font-semibold text-pastel-800 uppercase tracking-wider">Tên hoạt động</th>
+                            <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-pastel-800 uppercase tracking-wider w-28 sm:w-32">Mục ĐRL</th>
+                            <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-pastel-800 uppercase tracking-wider w-44 sm:w-48">Mức điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activitiesTableBody" class="divide-y divide-slate-100 bg-white">
+                        <!-- Dữ liệu render bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Trạng thái không tìm thấy -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-pastel-50 flex items-center justify-center text-pastel-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <p class="text-slate-700 font-medium text-base">Không tìm thấy hoạt động phù hợp</p>
+                <p class="text-slate-500 text-sm mt-1">Vui lòng thử từ khóa khác hoặc đặt lại bộ lọc mục ĐRL.</p>
+                <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-pastel-500 hover:bg-pastel-600 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer">
+                    Hiển thị lại tất cả
+                </button>
+            </div>
+        </section>
+
+        <!-- Khu vực Ghi chú quy định tính điểm (Tách biệt rõ ràng) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-pastel-200 overflow-hidden">
+            <div class="bg-pastel-100/70 px-5 py-4 border-b border-pastel-200 flex items-center gap-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pastel-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h2 class="text-base sm:text-lg font-bold text-pastel-900">Ghi chú quy định tính điểm</h2>
+            </div>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Mục III.1 -->
+                <div class="bg-pastel-50/60 border border-pastel-200 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-semibold text-pastel-900 text-sm sm:text-base flex items-center gap-2">
+                        <span class="px-2 py-0.5 text-xs font-bold bg-pastel-200 text-pastel-800 rounded-md">III.1</span>
+                        Thể thao, văn hóa, văn nghệ
+                    </h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside marker:text-pastel-500">
+                        <li>Cấp khoa: <strong class="text-slate-900">+6 điểm</strong>.</li>
+                        <li>Cấp trường: <strong class="text-slate-900">+8 điểm</strong>.</li>
+                        <li>Cấp thành phố: <strong class="text-slate-900">+10 điểm</strong>.</li>
+                        <li>Đạt giải từ cấp trường trở lên: <strong class="text-slate-900">+10 điểm</strong>.</li>
+                        <li>Tối đa: <strong class="text-slate-900">10 điểm</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Mục I.4 -->
+                <div class="bg-skyPastel-50/60 border border-skyPastel-200 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-semibold text-sky-900 text-sm sm:text-base flex items-center gap-2">
+                        <span class="px-2 py-0.5 text-xs font-bold bg-skyPastel-100 text-sky-800 rounded-md border border-skyPastel-200">I.4</span>
+                        Tham gia các cuộc thi
+                    </h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside marker:text-sky-500">
+                        <li>Có tham gia: <strong class="text-slate-900">+1 điểm</strong>.</li>
+                        <li>Đạt giải cấp trường: <strong class="text-slate-900">+2 điểm</strong>.</li>
+                        <li>Đạt giải cấp cao hơn: <strong class="text-slate-900">+3 điểm</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Mục III.3 -->
+                <div class="bg-pastel-50/60 border border-pastel-200 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-semibold text-pastel-900 text-sm sm:text-base flex items-center gap-2">
+                        <span class="px-2 py-0.5 text-xs font-bold bg-pastel-200 text-pastel-800 rounded-md">III.3</span>
+                        Hoạt động được điều động
+                    </h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside marker:text-pastel-500">
+                        <li>Có tham gia đầy đủ theo điều động: <strong class="text-slate-900">+1 điểm/hoạt động</strong>.</li>
+                        <li>Không tham gia buổi sinh hoạt theo danh sách điều động: <strong class="text-rose-600">-1 điểm/lần</strong>.</li>
+                        <li>Tối đa: <strong class="text-slate-900">5 điểm</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pastel-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-500">
+            <p>Hệ thống tra cứu 28 hoạt động rèn luyện &bull; Dữ liệu lưu trữ cục bộ (JSON &amp; localStorage) &bull; Nhấn vào từng dòng để xem chi tiết</p>
+        </div>
+    </footer>
+
+    <!-- Modal Chi tiết hoạt động -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 modal-backdrop" onclick="handleModalBackdropClick(event)">
+        <div class="bg-white rounded-2xl shadow-xl border border-pastel-200 w-full max-w-lg overflow-hidden transform transition-all animate-fadeIn">
+            <!-- Header Modal -->
+            <div class="bg-pastel-50 px-5 py-4 border-b border-pastel-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalStt" class="px-2.5 py-1 text-xs font-bold bg-pastel-200 text-pastel-800 rounded-lg">STT 1</span>
+                    <span id="modalCode" class="font-mono font-bold text-base text-slate-800">TBLS</span>
+                </div>
+                <button onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-pastel-100 transition-colors cursor-pointer" aria-label="Đóng">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-5 space-y-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Tên hoạt động đầy đủ</p>
+                    <h3 id="modalName" class="text-lg font-bold text-slate-800 leading-snug"></h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="text-xs font-medium text-slate-500 mb-1">Mục ĐRL</p>
+                        <div id="modalSection"></div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="text-xs font-medium text-slate-500 mb-1">Mức điểm theo phiếu</p>
+                        <div id="modalPoints" class="flex flex-wrap gap-1.5 items-center"></div>
+                    </div>
+                </div>
+
+                <div id="modalNoteContainer" class="hidden bg-pastel-50 border border-pastel-200 rounded-xl p-3.5">
+                    <p class="text-xs font-semibold text-pastel-800 uppercase tracking-wider mb-1">Ghi chú &amp; Điều kiện áp dụng</p>
+                    <p id="modalNote" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-100 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-5 py-2 bg-pastel-600 hover:bg-pastel-700 text-white text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo Toast (Không dùng alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 border border-slate-700">
+            <span id="toastIcon"></span>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. DỮ LIỆU GỐC 28 HOẠT ĐỘNG (KHÔNG GỘP, KHÔNG CHỈNH SỬA)
+        // ============================================================
+        const DEFAULT_ACTIVITIES = [
+            { stt: 1,  code: "TBLS",     name: "Uống nước nhớ nguồn – Đền ơn đáp nghĩa", section: "III.2",  points: [2],       pointsText: "2 điểm" },
+            { stt: 2,  code: "NQĐH",     name: "Thi trực tuyến tìm hiểu Nghị quyết Đại hội", section: "III.3", points: [1],       pointsText: "1 điểm" },
+            { stt: 3,  code: "CTVS",     name: "Công tác vệ sinh Khoa Ngoại ngữ", section: "III.2",         points: [2],       pointsText: "2 điểm" },
+            { stt: 4,  code: "TĐMTS",    name: "Tọa đàm an toàn trên môi trường số", section: "III.3",       points: [1],       pointsText: "1 điểm" },
+            { stt: 5,  code: "ĐHTD",     name: "Khai mạc Đại hội TDTT TP. Cần Thơ", section: "III.2",        points: [2],       pointsText: "2 điểm" },
+            { stt: 6,  code: "TNVKK",    name: "Tình nguyện viên hỗ trợ cuộc thi Kun Khmer", section: "III.2", points: [2],       pointsText: "2 điểm" },
+            { stt: 7,  code: "LKG",      name: "Tham dự lễ khai giảng đầu năm", section: "III.3",           points: [1],       pointsText: "1 điểm" },
+            { stt: 8,  code: "TNVK50",   name: "Hỗ trợ K50 sinh hoạt tuần công dân", section: "III.2",       points: [2],       pointsText: "2 điểm" },
+            { stt: 9,  code: "TNVK51",   name: "Hỗ trợ K51 sinh hoạt tuần công dân", section: "III.2",       points: [2],       pointsText: "2 điểm" },
+            { stt: 10, code: "TNVCV",    name: "Tình nguyện viên cổ vũ bóng đá thành phố", section: "III.2", points: [2],       pointsText: "2 điểm" },
+            { stt: 11, code: "QGLĐ",     name: "Quyên góp lồng đèn cho trẻ em", section: "III.2",           points: [2],       pointsText: "2 điểm" },
+            { stt: 12, code: "PCBLG",    name: "Truyền thông phòng chống bạo lực trên cơ sở giới", section: "III.3", points: [1], pointsText: "1 điểm" },
+            { stt: 13, code: "HTSV",     name: "Ngày hội Tân sinh viên", section: "III.3",                  points: [1],       pointsText: "1 điểm" },
+            { stt: 14, code: "VPC",      name: "VIETPRIDE Cần Thơ – Muôn sắc thanh xuân", section: "III.3", points: [1],      pointsText: "1 điểm" },
+            { stt: 15, code: "WMF",      name: "Welcome K51 Freshmen", section: "III.3",                     points: [1],       pointsText: "1 điểm" },
+            { stt: 16, code: "YTKN",     name: "Cuộc thi ý tưởng khởi nghiệp", section: "I.2.2*",           points: [3],       pointsText: "3 điểm" },
+            { stt: 17, code: "SKSS",     name: "Truyền thông sức khỏe sinh sản", section: "III.3",          points: [1],       pointsText: "1 điểm" },
+            { stt: 18, code: "TLTH",     name: "Tình nguyện viên giải chạy Honda Young Mode", section: "III.1*", points: [6, 8, 10], pointsText: "6, 8 hoặc 10 điểm" },
+            { stt: 19, code: "HTTN",     name: "Hành trình thanh niên sống đẹp", section: "III.3",          points: [1],       pointsText: "1 điểm" },
+            { stt: 20, code: "CVKN",     name: "Cổ vũ chung kết cuộc thi ý tưởng khởi nghiệp", section: "III.3", points: [1],    pointsText: "1 điểm" },
+            { stt: 21, code: "VNCĐ",     name: "Hội thi văn nghệ – hát karaoke cấp khoa", section: "III.1", points: [6],       pointsText: "6 điểm" },
+            { stt: 22, code: "HTSV (2)", name: "Hội thao sinh viên", section: "III.2*",                     points: [2],       pointsText: "2 điểm" },
+            { stt: 23, code: "CTTN",     name: "Công trình thanh niên – vệ sinh khuôn viên trường", section: "III.2", points: [2], pointsText: "2 điểm" },
+            { stt: 24, code: "VNCT",     name: "Thi văn nghệ cấp trường", section: "III.1",                 points: [8],       pointsText: "8 điểm" },
+            { stt: 25, code: "CVVN",     name: "Cổ vũ văn nghệ cấp trường", section: "III.3",               points: [1],       pointsText: "1 điểm" },
+            { stt: 26, code: "CTTN2",    name: "Lao động tại bản đồ – công trình thanh niên", section: "III.2", points: [2],     pointsText: "2 điểm" },
+            { stt: 27, code: "CTVS (2)", name: "Cuộc thi viết Người mở đường số nơi bản làng", section: "I.4", points: [1, 2, 3], pointsText: "1, 2 hoặc 3 điểm" },
+            { stt: 28, code: "BCTT",     name: "Bình chọn cuộc thi trực tuyến – chuyển đổi số", section: "III.3", points: [1],   pointsText: "1 điểm" }
+        ];
+
+        const STORAGE_KEY = "drl_28_activities_data_v1";
+        // Thứ tự ưu tiên các mục ĐRL theo yêu cầu
+        const SECTION_ORDER = ["I.2.2*", "I.4", "III.1*", "III.1", "III.2*", "III.2", "III.3"];
+
+        let activities = [];
+        let activeCategory = "ALL";
+
+        // ============================================================
+        // 2. HÀM TIỆN ÍCH (TÌM KIẾM KHÔNG DẤU, ESCAPE HTML, TOAST)
+        // ============================================================
+        function removeVietnameseTones(str) {
+            if (!str) return "";
+            return str
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .replace(/Đ/g, "D")
+                .toLowerCase();
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            const toastIcon = document.getElementById("toastIcon");
+
+            toastMsg.textContent = message;
+            toastIcon.innerHTML = isError
+                ? `<svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+                : `<svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+
+            toast.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            });
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => toast.classList.add("hidden"), 300);
+            }, 2800);
+        }
+
+        // Màu sắc nhãn cho từng mục ĐRL
+        function getSectionBadgeClass(section) {
+            if (section.startsWith("I.")) {
+                return "bg-skyPastel-100 text-sky-800 border-skyPastel-200";
+            }
+            if (section.startsWith("III.1")) {
+                return "bg-teal-100 text-teal-800 border-teal-200";
+            }
+            if (section.startsWith("III.2")) {
+                return "bg-pastel-100 text-pastel-800 border-pastel-200";
+            }
+            return "bg-slate-100 text-slate-700 border-slate-200";
+        }
+
+        // Hiển thị mức điểm rõ ràng, tách biệt từng mức nếu có nhiều mức
+        function renderPointsBadges(item) {
+            if (Array.isArray(item.points) && item.points.length > 1) {
+                return `
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1">
+                        ${item.points.map((p, idx) => `
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">${p}</span>
+                            ${idx < item.points.length - 1 ? '<span class="text-slate-400 text-xs">/</span>' : ''}
+                        `).join("")}
+                        <span class="text-xs text-slate-600 font-medium ml-0.5">điểm</span>
+                    </div>
+                `;
+            }
+            const val = Array.isArray(item.points) ? item.points[0] : item.points;
+            return `<span class="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHTML(String(val))} điểm</span>`;
+        }
+
+        // ============================================================
+        // 3. QUẢN LÝ LOCALSTORAGE & KHỞI TẠO
+        // ============================================================
+        function loadActivities() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        activities = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Không thể đọc localStorage:", e);
+            }
+            activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+        }
+
+        function saveActivities() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
+            } catch (e) {
+                console.warn("Không thể lưu localStorage:", e);
+            }
+        }
+
+        // ============================================================
+        // 4. RENDER BỘ LỌC MỤC ĐRL (CHỈ HIỂN THỊ MỤC CÓ TRONG DỮ LIỆU)
+        // ============================================================
+        function renderCategoryFilters() {
+            const container = document.getElementById("categoryFilters");
+            const availableSections = new Set(activities.map(a => a.section));
+
+            // Sắp xếp theo SECTION_ORDER, nếu có mục lạ thì đưa ra cuối
+            const sortedSections = Array.from(availableSections).sort((a, b) => {
+                const idxA = SECTION_ORDER.indexOf(a);
+                const idxB = SECTION_ORDER.indexOf(b);
+                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+                if (idxA !== -1) return -1;
+                if (idxB !== -1) return 1;
+                return a.localeCompare(b);
+            });
+
+            let html = `
+                <button 
+                    onclick="setCategory('ALL')" 
+                    class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-all cursor-pointer ${
+                        activeCategory === 'ALL'
+                            ? 'bg-pastel-600 text-white border-pastel-600 shadow-sm'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-pastel-50 hover:border-pastel-300'
+                    }"
+                >
+                    Tất cả (${activities.length})
+                </button>
+            `;
+
+            sortedSections.forEach(sec => {
+                const count = activities.filter(a => a.section === sec).length;
+                const isActive = activeCategory === sec;
+                html += `
+                    <button 
+                        onclick="setCategory('${escapeHTML(sec)}')" 
+                        class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-all cursor-pointer ${
+                            isActive
+                                ? 'bg-pastel-600 text-white border-pastel-600 shadow-sm'
+                                : 'bg-white text-slate-700 border-pastel-200 hover:bg-pastel-50 hover:border-pastel-300'
+                        }"
+                    >
+                        ${escapeHTML(sec)} <span class="opacity-75 text-xs">(${count})</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryFilters();
+            applyFilters();
+        }
+
+        // ============================================================
+        // 5. TÌM KIẾM, LỌC, SẮP XẾP VÀ RENDER BẢNG
+        // ============================================================
+        function applyFilters() {
+            const input = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            const rawQuery = input.value.trim();
+            const normalizedQuery = removeVietnameseTones(rawQuery);
+            const sortBy = document.getElementById("sortSelect").value;
+
+            if (rawQuery.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+
+            // Lọc
+            let filtered = activities.filter(item => {
+                if (activeCategory !== "ALL" && item.section !== activeCategory) {
+                    return false;
+                }
+                if (!rawQuery) return true;
+
+                const codeLower = item.code.toLowerCase();
+                const nameLower = item.name.toLowerCase();
+                const codeNoTone = removeVietnameseTones(item.code);
+                const nameNoTone = removeVietnameseTones(item.name);
+
+                return (
+                    codeLower.includes(rawQuery.toLowerCase()) ||
+                    nameLower.includes(rawQuery.toLowerCase()) ||
+                    codeNoTone.includes(normalizedQuery) ||
+                    nameNoTone.includes(normalizedQuery)
+                );
+            });
+
+            // Sắp xếp
+            filtered.sort((a, b) => {
+                if (sortBy === "stt_asc") {
+                    return a.stt - b.stt;
+                }
+                if (sortBy === "code_asc") {
+                    return a.code.localeCompare(b.code, "vi");
+                }
+                if (sortBy === "code_desc") {
+                    return b.code.localeCompare(a.code, "vi");
+                }
+                if (sortBy === "section_asc") {
+                    const idxA = SECTION_ORDER.indexOf(a.section);
+                    const idxB = SECTION_ORDER.indexOf(b.section);
+                    const orderA = idxA !== -1 ? idxA : 999;
+                    const orderB = idxB !== -1 ? idxB : 999;
+                    if (orderA !== orderB) return orderA - orderB;
+                    return a.stt - b.stt;
+                }
+                return 0;
+            });
+
+            renderTable(filtered);
+        }
+
+        function renderTable(list) {
+            const tbody = document.getElementById("activitiesTableBody");
+            const emptyState = document.getElementById("emptyState");
+            const visibleCount = document.getElementById("visibleCount");
+            const totalCount = document.getElementById("totalCount");
+
+            visibleCount.textContent = list.length;
+            totalCount.textContent = activities.length;
+
+            if (list.length === 0) {
+                tbody.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            tbody.innerHTML = list.map(item => `
+                <tr 
+                    onclick="openDetailModal(${item.stt})" 
+                    class="hover:bg-pastel-50/80 transition-colors cursor-pointer group"
+                    title="Nhấn để xem chi tiết"
+                >
+                    <td class="px-4 py-3.5 text-center text-sm font-medium text-slate-500">${item.stt}</td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span class="font-mono font-bold text-sm text-pastel-800 bg-pastel-50 group-hover:bg-white px-2 py-1 rounded-md border border-pastel-200 transition-colors">
+                            ${escapeHTML(item.code)}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-sm font-medium text-slate-800 group-hover:text-pastel-900">
+                        ${escapeHTML(item.name)}
+                    </td>
+                    <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full border ${getSectionBadgeClass(item.section)}">
+                            ${escapeHTML(item.section)}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                        ${renderPointsBadges(item)}
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            applyFilters();
+            document.getElementById("searchInput").focus();
+        }
+
+        function resetAllFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sortSelect").value = "stt_asc";
+            activeCategory = "ALL";
+            renderCategoryFilters();
+            applyFilters();
+        }
+
+        // ============================================================
+        // 6. MODAL CHI TIẾT HOẠT ĐỘNG
+        // ============================================================
+        function openDetailModal(stt) {
+            const item = activities.find(a => a.stt === stt);
+            if (!item) return;
+
+            document.getElementById("modalStt").textContent = `STT ${item.stt}`;
+            document.getElementById("modalCode").textContent = item.code;
+            document.getElementById("modalName").textContent = item.name;
+
+            document.getElementById("modalSection").innerHTML = `
+                <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold rounded-full border ${getSectionBadgeClass(item.section)}">
+                    ${escapeHTML(item.section)}
+                </span>
+            `;
+
+            document.getElementById("modalPoints").innerHTML = renderPointsBadges(item);
+
+            const noteContainer = document.getElementById("modalNoteContainer");
+            const noteEl = document.getElementById("modalNote");
+
+            if (item.note && item.note.trim()) {
+                noteEl.textContent = item.note;
+                noteContainer.classList.remove("hidden");
+            } else if (Array.isArray(item.points) && item.points.length > 1) {
+                noteEl.textContent = `Hoạt động có nhiều mức điểm theo phiếu: ${item.pointsText}. Người tra cứu vui lòng đối chiếu với mức độ tham gia hoặc thành tích thực tế.`;
+                noteContainer.classList.remove("hidden");
+            } else {
+                noteContainer.classList.add("hidden");
+            }
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDetailModal() {
+            document.getElementById("detailModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === "detailModal") {
+                closeDetailModal();
+            }
+        }
+
+        // Đóng modal bằng phím Escape
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeDetailModal();
+            }
+        });
+
+        // ============================================================
+        // 7. XUẤT / NHẬP JSON & KHÔI PHỤC DỮ LIỆU GỐC
+        // ============================================================
+        function exportJSON() {
+            try {
+                const dataStr = JSON.stringify(activities, null, 2);
+                const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "28_hoat_dong_ren_luyen.json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Đã xuất file JSON thành công!");
+            } catch (e) {
+                showToast("Lỗi khi xuất file JSON.", true);
+            }
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed) || parsed.length === 0) {
+                        throw new Error("Dữ liệu JSON phải là một mảng hoạt động hợp lệ.");
+                    }
+                    const isValid = parsed.every(
+                        item => typeof item.stt === "number" && item.code && item.name && item.section && item.points
+                    );
+                    if (!isValid) {
+                        throw new Error("Cấu trúc dữ liệu không khớp (cần có stt, code, name, section, points).");
+                    }
+
+                    activities = parsed;
+                    saveActivities();
+                    activeCategory = "ALL";
+                    renderCategoryFilters();
+                    applyFilters();
+                    showToast(`Đã nhập thành công ${activities.length} hoạt động từ JSON!`);
+                } catch (err) {
+                    showToast(err.message || "File JSON không hợp lệ.", true);
+                } finally {
+                    event.target.value = "";
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetDefaultData() {
+            activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+            saveActivities();
+            resetAllFilters();
+            showToast("Đã khôi phục dữ liệu gốc 28 hoạt động.");
+        }
+
+        // Khởi chạy ứng dụng
+        document.addEventListener("DOMContentLoaded", () => {
+            loadActivities();
+            renderCategoryFilters();
+            applyFilters();
+        });
+    </script>
+</body>
+</html>
